@@ -4,44 +4,53 @@ import java.util.Scanner;
 
 public class Palindromos {
 
-    // Método separado para verificar palíndromo
-    public static boolean ehPalindromo(String palavra) {
-        if (palavra == null || palavra.isEmpty()) {
+    // Método para verificar se é palíndromo
+    public static boolean ehPalindromo(String entrada) {
+
+        if (entrada == null) {
             return false;
         }
 
-        String limpa = palavra.replaceAll("\\s+", "").toLowerCase();
+        // Remove espaços e deixa tudo minúsculo
+        String limpa = entrada.replaceAll("\\s+", "").toLowerCase();
+
+        if (limpa.isEmpty()) {
+            return false;
+        }
+
         String invertida = new StringBuilder(limpa).reverse().toString();
+
         return limpa.equals(invertida);
     }
 
     public static void main(String[] args) {
 
         Scanner leia = new Scanner(System.in);
-        String palavra;
+        String entrada;
 
-        System.out.println("=== VERIFICADOR DE PALÍNDROMOS ===");
-        System.out.println("Digite uma palavra (ou 'sair' para encerrar):");
+        System.out.println("=== TESTADOR DE PALÍNDROMOS ===");
+        System.out.println("Digite uma palavra, número ou frase.");
+        System.out.println("Digite 'sair' para encerrar.\n");
 
         while (true) {
 
             System.out.print("> ");
-            palavra = leia.nextLine();
+            entrada = leia.nextLine();
 
-            if (palavra.equalsIgnoreCase("sair")) {
+            if (entrada.equalsIgnoreCase("sair")) {
                 System.out.println("Programa encerrado.");
                 break;
             }
 
-            if (palavra.trim().isEmpty()) {
-                System.out.println("Por favor, digite uma palavra válida.");
+            if (entrada.trim().isEmpty()) {
+                System.out.println("Digite algo válido!\n");
                 continue;
             }
 
-            if (ehPalindromo(palavra)) {
-                System.out.println("\"" + palavra + "\" é um palíndromo!\n");
+            if (ehPalindromo(entrada)) {
+                System.out.println("\"" + entrada + "\" É um palíndromo!\n");
             } else {
-                System.out.println("\"" + palavra + "\" NÃO é um palíndromo.\n");
+                System.out.println("\"" + entrada + "\" NÃO é um palíndromo.\n");
             }
         }
 
@@ -49,5 +58,3 @@ public class Palindromos {
     }
 }
 
-
-	//Teste realizado com as palavras Ana, Radar, Osso
