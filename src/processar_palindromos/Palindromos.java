@@ -2,27 +2,52 @@ package processar_palindromos;
 
 import java.util.Scanner;
 
-	public class Palindromos {
+public class Palindromos {
 
-	    public static void main(String[] args) {
+    // Método separado para verificar palíndromo
+    public static boolean ehPalindromo(String palavra) {
+        if (palavra == null || palavra.isEmpty()) {
+            return false;
+        }
 
-	        Scanner leia = new Scanner(System.in);
+        String limpa = palavra.replaceAll("\\s+", "").toLowerCase();
+        String invertida = new StringBuilder(limpa).reverse().toString();
+        return limpa.equals(invertida);
+    }
 
-	        String palavra, limpa, invertida;
+    public static void main(String[] args) {
 
-	        System.out.println("Digite uma palavra: ");
-	        palavra = leia.nextLine();
+        Scanner leia = new Scanner(System.in);
+        String palavra;
 
-	        limpa = palavra.replaceAll("\\s+", "").toLowerCase();
+        System.out.println("=== VERIFICADOR DE PALÍNDROMOS ===");
+        System.out.println("Digite uma palavra (ou 'sair' para encerrar):");
 
-	        invertida = new StringBuilder(limpa).reverse().toString();
+        while (true) {
 
-	        if (limpa.equals(invertida)) {
-	            System.out.println("Resultado: É um palíndromo!");
-	        } else {
-	            System.out.println("Resultado: NÃO é um palíndromo!");
-	        }
+            System.out.print("> ");
+            palavra = leia.nextLine();
 
-	        leia.close();
-	    }
-	}
+            if (palavra.equalsIgnoreCase("sair")) {
+                System.out.println("Programa encerrado.");
+                break;
+            }
+
+            if (palavra.trim().isEmpty()) {
+                System.out.println("Por favor, digite uma palavra válida.");
+                continue;
+            }
+
+            if (ehPalindromo(palavra)) {
+                System.out.println("\"" + palavra + "\" é um palíndromo!\n");
+            } else {
+                System.out.println("\"" + palavra + "\" NÃO é um palíndromo.\n");
+            }
+        }
+
+        leia.close();
+    }
+}
+
+
+	//Teste realizado com as palavras Ana, Radar, Osso
